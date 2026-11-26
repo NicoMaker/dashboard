@@ -49,9 +49,22 @@ export function Toolbar({ onChange }) {
   }
 
   const el = h("div", { class: "toolbar" }, [
-    h("label", { class: "search" }, [searchIcon(), search]),
+    h("label", { class: "search" }, [
+      searchIcon(),
+      search,
+      h("kbd", { class: "search__kbd", "aria-hidden": "true" }, "/"),
+    ]),
     chips,
   ]);
+
+  // Scorciatoia: "/" porta il focus sulla ricerca
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
+    if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      search.focus();
+    }
+  });
 
   return { el, setCategories };
 }

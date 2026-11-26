@@ -1,15 +1,15 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.1rem;
 }
 
 .grid__message {
   grid-column: 1 / -1;
   text-align: center;
   color: var(--text-muted);
-  padding: 3rem 1rem;
-  border: 1px dashed var(--border);
+  padding: 3.5rem 1rem;
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
 }
 .grid__message.is-error {
@@ -19,83 +19,115 @@
 
 .card {
   --accent: var(--brand);
+  --state: var(--text-muted);
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  padding: 1.4rem 1.4rem 1.2rem 1.6rem;
-  background: var(--surface);
+  padding: 1.5rem;
+  background:
+    radial-gradient(
+      22rem 12rem at 0% 0%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text);
-  text-decoration: none;
   overflow: hidden;
+  animation: rise 0.6s var(--ease) both;
   transition:
-    border-color 0.15s ease,
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+    transform 0.35s var(--ease),
+    border-color 0.25s ease,
+    box-shadow 0.35s ease,
+    background 0.25s ease;
+}
+.card[data-state="online"] {
+  --state: var(--green);
+}
+.card[data-state="offline"] {
+  --state: var(--red);
 }
 
-/* Barra di stato sul bordo sinistro: verde online, rossa offline */
+/* Filo di luce in alto, colore = stato */
 .card::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--text-muted);
-  opacity: 0.5;
-}
-.card[data-state="online"]::before {
-  background: var(--green);
-  opacity: 1;
-}
-.card[data-state="offline"]::before {
-  background: var(--red);
-  opacity: 1;
+  inset: 0 1.5rem auto 1.5rem;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, var(--state), transparent);
+  opacity: 0.7;
+  z-index: -1;
 }
 
 .card:hover {
-  background: var(--surface-hover);
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 24px 60px -24px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .card__header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .card__icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  font-size: 1.5rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  width: 54px;
+  height: 54px;
+  font-size: 1.65rem;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 32%, transparent),
+    color-mix(in srgb, var(--accent) 8%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.35s var(--ease);
+}
+.card:hover .card__icon {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 .card__category {
-  margin-bottom: 0.2rem;
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  align-self: flex-start;
+  margin-bottom: 0.55rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 75%, var(--text));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .card h2 {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
 }
 
 .card p {
+  flex: 1;
+  margin-bottom: 1.4rem;
   color: var(--text-muted);
   font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 1.25rem;
-  flex: 1;
+  line-height: 1.55;
 }
 
 .card__footer,
@@ -104,7 +136,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  padding-top: 0.9rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
 .card__actions {
@@ -114,14 +146,31 @@
 }
 
 .card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--text);
   font-weight: 600;
   font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.card__link::after {
+  content: "→";
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
 }
 .card:hover .card__link {
   color: var(--accent);
 }
-.card__link--stretch::after {
+.card:hover .card__link::after {
+  transform: translateX(5px);
+}
+/* Tutta la card è cliccabile: l'area si estende via ::before dell'overlay */
+.card__link--stretch {
+  position: static;
+}
+.card__link--stretch::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -137,14 +186,15 @@
 .status-dot {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.25rem 0.65rem;
+  gap: 0.5rem;
+  padding: 0.28rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  background: transparent;
-  border: 1px solid var(--border);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 28%, var(--border));
   color: var(--text-muted);
+  transition: color 0.3s ease;
 }
 .status-dot::before {
   content: "";
@@ -152,15 +202,13 @@
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-  animation: blink 2s infinite;
+  animation: pulse 2s infinite;
 }
 .status-dot.online {
   color: var(--green);
-  border-color: color-mix(in srgb, var(--green) 40%, var(--border));
 }
 .status-dot.offline {
   color: var(--red);
-  border-color: color-mix(in srgb, var(--red) 40%, var(--border));
 }
 .status-dot.offline::before {
   animation: none;
@@ -177,23 +225,25 @@
 .card__btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 40px;
-  padding: 0 0.9rem;
-  border-radius: 10px;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
   transition:
-    border-color 0.15s ease,
-    background 0.15s ease;
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s var(--ease);
 }
 .card__btn:hover {
+  transform: translateY(-1px);
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .link-dot {
@@ -204,7 +254,13 @@
 }
 .link-dot.online {
   background: var(--green);
+  box-shadow: 0 0 8px var(--green);
 }
 .link-dot.offline {
   background: var(--red);
+}
+
+/* Card in stato offline: leggermente attenuata */
+.card[data-state="offline"] .card__icon {
+  filter: grayscale(0.6);
 }

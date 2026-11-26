@@ -1,5 +1,23 @@
 .app-header {
-  margin-bottom: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding: 1.5rem;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--brand) 9%, transparent),
+      transparent 55%
+    ),
+    var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+  animation: rise 0.6s var(--ease) both;
 }
 
 .app-header__top {
@@ -7,13 +25,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.5rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   min-width: 0;
 }
 
@@ -21,64 +38,82 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 52px;
-  height: 52px;
-  font-size: 1.6rem;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--border));
+  width: 60px;
+  height: 60px;
+  font-size: 1.8rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow:
+    0 10px 24px -8px color-mix(in srgb, var(--brand) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .brand h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--text) 40%, var(--brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .brand p {
   color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-top: 0.2rem;
+  font-size: 1rem;
+  margin-top: 0.35rem;
 }
 
-/* Stato globale: una riga leggibile a colpo d'occhio */
+/* Stato globale: pillola con punto pulsante */
 .status-badge {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--text-muted);
-  background: var(--surface);
-  font-size: 0.98rem;
+  align-self: flex-start;
+  gap: 0.7rem;
+  padding: 0.55rem 1.05rem 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, var(--border));
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 0.95rem;
   font-weight: 600;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 .status-badge .dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: currentColor;
-  animation: blink 2s infinite;
+  animation: pulse 2s infinite;
 }
 .status-badge.checking {
   color: var(--text-muted);
 }
 .status-badge.online {
   color: var(--green);
-  border-left-color: var(--green);
 }
 .status-badge.warning {
   color: var(--yellow);
-  border-left-color: var(--yellow);
 }
 .status-badge.offline {
   color: var(--red);
-  border-left-color: var(--red);
 }
 .status-badge span:last-child {
   color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 1.1rem;
+    border-radius: 22px;
+  }
+  .brand__logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+  }
 }
